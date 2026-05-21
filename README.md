@@ -1,5 +1,7 @@
 # redis-sentinel-pool
 
+**简体中文** | [English](README.en.md)
+
 基于 [`redis`](https://crates.io/crates/redis) **1.2.1** 的 `sentinel` 模块和 [`bb8`](https://crates.io/crates/bb8) 连接池，构建的 **Sentinel 感知的异步 Redis 连接池**。
 
 设计目标：

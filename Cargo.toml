@@ -3,11 +3,14 @@ name = "redis-sentinel-pool"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
-description = "An async Redis Sentinel-aware connection pool built on top of redis 1.2.1 and bb8, with transparent master failover."
+description = "An async Redis Sentinel-aware connection pool built on top of redis-rs and bb8, with transparent master failover."
 license = "MIT OR Apache-2.0"
 keywords = ["redis", "sentinel", "pool", "async", "failover"]
 categories = ["database", "asynchronous"]
 readme = "README.md"
+repository = "https://github.com/luodaolv/redis-sentinel-pool-rs"
+homepage = "https://github.com/luodaolv/redis-sentinel-pool-rs"
+documentation = "https://docs.rs/redis-sentinel-pool"
 
 [features]
 default = ["tokio-runtime"]
