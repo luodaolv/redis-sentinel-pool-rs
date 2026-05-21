@@ -1,0 +1,46 @@
+[package]
+name = "redis-sentinel-pool"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "An async Redis Sentinel-aware connection pool built on top of redis 1.2.1 and bb8, with transparent master failover."
+license = "MIT OR Apache-2.0"
+keywords = ["redis", "sentinel", "pool", "async", "failover"]
+categories = ["database", "asynchronous"]
+readme = "README.md"
+
+[features]
+default = ["tokio-runtime"]
+tokio-runtime = ["tokio/rt", "tokio/macros", "tokio/time", "tokio/sync"]
+tls = ["redis/tls-rustls", "redis/tokio-rustls-comp"]
+
+[dependencies]
+redis = { version = "1.2.1", features = ["sentinel", "aio", "tokio-comp", "connection-manager"] }
+bb8 = "0.9"
+tokio = { version = "1", default-features = false, features = ["rt", "macros", "time", "sync"] }
+async-trait = "0.1"
+futures-util = "0.3"
+thiserror = "2"
+tracing = "0.1"
+parking_lot = "0.12"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+
+[[example]]
+name = "basic"
+path = "examples/basic.rs"
+
+[[example]]
+name = "failover"
+path = "examples/failover.rs"
+
+[[example]]
+name = "with_watcher"
+path = "examples/with_watcher.rs"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
